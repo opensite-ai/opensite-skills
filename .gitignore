@@ -51,6 +51,24 @@ temporal-versioning-replay*
 temporal-visual-workflow-engine*
 temporal-workflow-engineering*
 
+# Book publishing system — private (see PRIVATE_SKILLS.md)
+book-audiobook-production*
+book-author-source-capture*
+book-cover-system*
+book-economics*
+book-editorial-qa*
+book-ebook-production*
+book-evidence-factcheck*
+book-growth-analytics*
+book-interior-visuals*
+book-launch-marketing*
+book-manuscript-development*
+book-market-validation*
+book-metadata-distribution*
+book-print-production*
+book-program-director*
+book-rights-provenance*
+
 # Private-skill index — local only, never commit (see PRIVATE_SKILLS.md)
 PRIVATE_SKILLS.md
 
