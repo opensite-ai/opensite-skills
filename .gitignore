@@ -6,6 +6,7 @@
 .skill-zips-tmp/
 
 # Ignore platform-specific skills
+workflow-rush-dashboard-ui-framework*
 deploy-fly-io*
 octane-embedding-pipeline*
 octane-llm-engine*

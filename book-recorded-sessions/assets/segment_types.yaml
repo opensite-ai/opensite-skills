@@ -1,0 +1,158 @@
+# Segment library for scripts/session_plan.py.
+# Each segment covers chapter-contract fields and produces atom types. Formats list segments
+# in order with relative minute weights and a part label (A = lesson, B = conversation).
+# `needs` lists roles that must exist in 01-evidence/CONTRIBUTORS.csv for the format.
+
+roles:
+  author: Teaches. Owns the chapter's argument, sequence, and every instruction.
+  proxy_reader: Asks what the target reader would ask; stops the author when a step is skipped. Not a validator.
+  practitioner: Brings real cases, numbers, and disagreements from their own work.
+  producer: Runs time, drops segment markers, watches levels and confidentiality; not on mic.
+
+segments:
+  cold_open:
+    title: Cold open
+    lead: author
+    covers: [promise]
+    atom_types: [opinion]
+    clip: true
+    purpose: One or two sentences stating the chapter's promise or a surprising, defensible claim. Must make sense with no context.
+    prompts:
+      - In one sentence, what will someone be able to do after this chapter that they can't do now?
+  problem:
+    title: The reader's problem
+    lead: proxy_reader
+    covers: [reader_problem]
+    atom_types: [story]
+    clip: true
+    purpose: A specific person, a specific situation, what they needed.
+    prompts:
+      - Tell me about the last time someone asked you about this. Who were they, and what did they actually need?
+      - What do beginners believe about this that is wrong? Where did you see that belief cost someone?
+  model:
+    title: The mental model
+    lead: author
+    covers: [key_model]
+    atom_types: [method, definition]
+    clip: true
+    purpose: Teach the durable model step by step, with a visual on screen. The proxy reader interrupts at every skipped step.
+    prompts:
+      - If I watched over your shoulder doing this, what would I see you do first, second, third?
+      - (proxy reader) Why that step? What happens if I skip it?
+  example:
+    title: Worked example
+    lead: author
+    covers: []
+    atom_types: [example]
+    clip: false
+    purpose: One real example end to end, with the actual inputs, numbers, and result.
+    prompts:
+      - Walk through one real example from start to finish. What were the numbers?
+  exercise:
+    title: Exercise
+    lead: author
+    covers: [outcome_exercise]
+    atom_types: [method]
+    clip: false
+    purpose: What the reader does in the next 30 minutes.
+    prompts:
+      - What should a reader do in the next 30 minutes after this chapter?
+  verification:
+    title: How to check you got it right
+    lead: author
+    covers: [verification_step]
+    atom_types: [method]
+    clip: true
+    purpose: The check a reader runs before trusting the result.
+    prompts:
+      - What do you check before you trust the result? What tells you to stop?
+  practitioner_cases:
+    title: Practitioner cases
+    lead: practitioner
+    covers: []
+    atom_types: [story, example]
+    clip: true
+    purpose: Real cases from the guests' own work, with stakes, actions, results, and numbers.
+    prompts:
+      - Walk me through a time this went well in your work. What was at stake, what did you do, what happened?
+      - What number would you put on that, and how do you know?
+  failure:
+    title: Failure mode
+    lead: practitioner
+    covers: []
+    atom_types: [failure, story]
+    clip: true
+    purpose: A time it went badly and what changed afterwards.
+    prompts:
+      - Walk me through a time this went badly, yours or someone you advised. What would you do differently?
+  disagreement:
+    title: Where we disagree
+    lead: practitioner
+    covers: []
+    atom_types: [objection]
+    clip: true
+    purpose: The best counter-argument and the limits of the advice. Keep real disagreement; do not stage it.
+    prompts:
+      - Who disagrees with this approach, and what is their best argument?
+      - When does this advice not apply?
+  recap:
+    title: Recap
+    lead: author
+    covers: []
+    atom_types: []
+    clip: false
+    purpose: Three sentences for someone who skipped to the end.
+    prompts:
+      - Summarize this chapter in three sentences.
+
+formats:
+  solo:
+    minutes: 60
+    needs: []
+    segments:
+      - [cold_open, 2, A]
+      - [problem, 8, A]
+      - [model, 18, A]
+      - [example, 12, A]
+      - [failure, 6, A]
+      - [exercise, 6, A]
+      - [verification, 5, A]
+      - [recap, 3, A]
+  interview:
+    minutes: 75
+    needs: [proxy_reader]
+    segments:
+      - [cold_open, 2, A]
+      - [problem, 10, A]
+      - [model, 22, A]
+      - [example, 14, A]
+      - [failure, 8, A]
+      - [exercise, 7, A]
+      - [verification, 7, A]
+      - [recap, 3, A]
+  panel:
+    minutes: 60
+    needs: [practitioner]
+    segments:
+      - [cold_open, 3, B]
+      - [problem, 7, B]
+      - [model, 10, B]
+      - [practitioner_cases, 15, B]
+      - [failure, 10, B]
+      - [disagreement, 8, B]
+      - [exercise, 4, B]
+      - [recap, 3, B]
+  hybrid:
+    minutes: 90
+    needs: [proxy_reader, practitioner]
+    segments:
+      - [cold_open, 2, A]
+      - [problem, 6, A]
+      - [model, 18, A]
+      - [example, 10, A]
+      - [exercise, 5, A]
+      - [verification, 4, A]
+      - [practitioner_cases, 18, B]
+      - [failure, 10, B]
+      - [disagreement, 8, B]
+      - [recap, 3, B]
