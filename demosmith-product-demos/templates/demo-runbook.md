@@ -5,7 +5,7 @@ Human-only companion to the Demosmith task. The task stays neutral; the reasons 
 ## Request
 - **Start URL:** {{url}}
 - **Task file:** {{path}} ({{N}} characters; limit 8,000)
-- **Options:** language {{en-US}}, tone {{professional}}, subtitles {{on}}, resolution {{1080p}}, voice {{default}}, music {{none/low}}
+- **Options:** language {{en-US}}, tone {{professional}}, subtitles {{off (house default)}}, resolution {{1080p}}, voice {{Simon (house default)}}, music {{none/low}}
 - **Brand Kit / workspace:** {{confirmed with …}}
 - **Idempotency key:** {{product-flow-lang-date}}
 

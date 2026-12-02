@@ -97,7 +97,7 @@ Encode the task as a step file and run `node scripts/site_probe.mjs dryrun --bas
 1. Confirm the URL and task with the person (each demo spends their minutes).
 2. `check_demo_prompt` (free). It may return `needs_answers` with a `check_id`. The common question is whether login is required: answer `b` (public) when it is public, or `later` so the person types credentials on Demosmith's secure page. Relay any genuine choice to the person.
 3. Check the Brand Kit with the person before creating: it is applied automatically to intro and outro cards, and a wrong workspace brand ships a different company's logo. The connector and API have **no branding parameters** (logo, name, colours, intro/outro style); see [references/branding.md](references/branding.md) for the app-side fixes and the `rebrand_bumpers.mjs` fallback.
-4. `create_demo` once, with `check_id`, `answers`, options, and an `idempotency_key` so a retry cannot create a second demo.
+4. `create_demo` once, with `check_id`, `answers`, the house defaults (`voice: "Simon"`, `subtitles: false`) unless the use case says otherwise, other options, and an `idempotency_key` so a retry cannot create a second demo.
 5. Poll `get_demo_status`, waiting at least `check_again_in_seconds` (often 30–60 s), never faster. Stages: queued → recording → analyzing → narrating → editing → rendering → completed. Expect 20–45 minutes for a 2–3 minute video (a 2:39 video took about 41). Use shell `sleep` in loops so harness script time limits do not kill the wait.
 6. On `input_required`: for login or verification codes give the person the `answer_url`; never accept passwords or codes in chat. Other questions go through `answer_demo_question`.
 
@@ -107,13 +107,23 @@ Encode the task as a step file and run `node scripts/site_probe.mjs dryrun --bas
 3. Look at every contact sheet: wrong brand cards, off-story default states, clipped drawers, captions that narrate clicks, text typed into boxes, profile or error pages.
 4. Report honestly: what passed, what to fix in the editor, and what still needs a human watch-through.
 
+## House Defaults (override per use case)
+Always pass these explicitly on `create_demo`, because Demosmith's own defaults differ (voice Jessica, subtitles on):
+
+| Option | House default | Demosmith default | Override when |
+|---|---|---|---|
+| `voice` | **`"Simon"`** (male, even, multilingual) | Jessica | The brand or audience calls for a different voice; or Simon is missing from `list_demo_options` for the chosen language (fall back to Demosmith's default and say so) |
+| `subtitles` | **`false`** | true | The video will autoplay muted (LinkedIn, X, Reels), accessibility is required, or the audience is non-native; captions are burned in, so decide before creating |
+
+State the chosen voice and subtitle setting when confirming the URL and task with the person.
+
 ## Options Quick Reference
 | Option | Values | Notes |
 |---|---|---|
 | `language` | 31 locales, e.g. `en-US`, `es-ES`, `de-DE`, `ja-JP` | Narration and captions; your `Say:` lines are translated faithfully |
-| `voice` | name from `list_demo_options` (default Jessica) | Filter by language; 50+ voices |
+| `voice` | name from `list_demo_options` (house default Simon; Demosmith default Jessica) | Filter by language; 68 English-capable voices as of Dec 2026 |
 | `tone` | conversational, professional, casual, friendly, authoritative | professional suits B2B and executive audiences |
-| `subtitles` | true (default) / false | Burned-in captions |
+| `subtitles` | false (house default) / true (Demosmith default) | Burned-in captions; cannot be removed from the MP4 afterwards |
 | `background_music` | track name from `list_demo_options` or null | Keep it low under narration |
 | `resolution` | 1080p (default), 2k | 2K needs Pro; 4K exists only in the app on Business |
 

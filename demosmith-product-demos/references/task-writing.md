@@ -69,4 +69,4 @@ Narrate only what is on screen. No invented customers, measured results, integra
 - [ ] Every scene has a fallback URL and ends on a stable screen
 - [ ] No step relies on a time-limited state you have not told it to catch immediately
 - [ ] Dry run passed at 1920x1080 with 20 s idles and at 1440x900
-- [ ] Brand Kit and voice confirmed with the person
+- [ ] Brand Kit, voice (house default "Simon") and subtitles (house default off) confirmed with the person

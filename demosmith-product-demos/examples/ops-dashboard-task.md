@@ -4,7 +4,7 @@ An anonymized version of a real task that produced a 2:39 narrated demo of an AI
 
 ## Inputs
 - **URL:** `https://app.example.com/today` (public, no login; the free check still asked, answered "public")
-- **Options:** `language: en-US`, `tone: professional`, `subtitles: true`, `resolution: 1080p`, `idempotency_key` set
+- **Options used in the original run:** `language: en-US`, `tone: professional`, `subtitles: true`, `resolution: 1080p`, Demosmith's default voice, `idempotency_key` set. New runs should use the house defaults instead (`voice: "Simon"`, `subtitles: false`) unless the use case needs captions.
 - **Result of the original run:** 2:39, about 41 minutes end to end. Frame OCR found no refusal or error text. Editor fixes were needed only for the wrong workspace brand cards and four action-naming captions.
 
 ## Why it is built this way
