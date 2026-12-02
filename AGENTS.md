@@ -295,6 +295,7 @@ ships optional `references/`, `templates/`, `examples/`, and `scripts/` resource
 | `planning-with-files` | Manus-style persistent markdown files for planning/tracking (`task_plan.md`, `notes.md`, deliverable) |
 | `imagegen` | Generate/edit images via the OpenAI Image API through a bundled CLI |
 | `hf-cli` | Hugging Face Hub CLI — download/upload/manage models, datasets, and Spaces |
+| `demosmith-product-demos` | Script, dry-run, generate (MCP/API) and frame-QA narrated product demo videos with Demosmith |
 
 ### UI / Frontend
 

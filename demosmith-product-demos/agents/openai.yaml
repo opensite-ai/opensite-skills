@@ -1,0 +1,7 @@
+interface:
+  display_name: "Demosmith Product Demos"
+  short_description: "Script, record, and QA Demosmith demo videos"
+  default_prompt: "Use $demosmith-product-demos to map what works in a web app, write and dry-run a Demosmith task, generate the narrated demo video once, and QA its frames before sharing."
+
+policy:
+  allow_implicit_invocation: true

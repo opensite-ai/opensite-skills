@@ -780,6 +780,7 @@ git push
 | `planning-with-files` | Manus-style workflow using persistent markdown files as working memory on disk — a 3-file pattern (`task_plan.md`, `notes.md`, `[deliverable].md`) for planning, progress tracking, error logging, and knowledge storage. |
 | `imagegen` | Generates or edits images via the OpenAI Image API through a bundled CLI — generation, edit/inpaint/mask, background removal, transparent backgrounds, product shots, and batch variants. |
 | `hf-cli` | Hugging Face Hub CLI — download, upload, and manage repositories, models, datasets, and Spaces (replaces the deprecated `huggingface-cli`). |
+| `demosmith-product-demos` | End-to-end narrated product demo videos with Demosmith (MCP connector, REST API, or app). Maps which routes and controls of a web app really work before recording (live crawl, refusal-text scan), writes a task the recorder follows and the voiceover cannot leak (exact `Say:` lines, neutral constraints, no-typing rule), dry-runs it literally with Playwright at recorder pace, runs the free check, creates once with an idempotency key, and QAs the MP4 frame by frame with OCR. Covers options, webhooks, errors, Brand Kit, pronunciations, AI presenter, editor costs, and 25 lessons from a real run. Documents that the connector/API cannot set intro/outro branding and ships fallbacks that rebrand the MP4 itself (custom or brand-free headline-only intro/outro cards) and make it full-bleed without the desktop-background frame. Ships `check_task.py`, `site_probe.mjs`, `qa_video.sh`, `rebrand_bumpers.mjs`, and `fill_frame.mjs`. |
 
 ### Refactoring / Migrations
 
@@ -1070,6 +1071,13 @@ opensite-skills/
 │   ├── references/
 │   ├── scripts/
 │   └── templates/
+├── demosmith-product-demos/       ← Demosmith demo videos: recon, task writing, dry run, MCP/API, video QA
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── references/                ← activation, api-and-mcp, task-writing, app-features-and-costs, branding, lessons-learned
+│   ├── templates/                 ← demo-task, demo-runbook
+│   ├── examples/                  ← ops-dashboard-task, dryrun-steps.json
+│   └── scripts/                   ← check_task.py (+ test), site_probe.mjs, qa_video.sh, rebrand_bumpers.mjs, fill_frame.mjs
 ├── dependency-upgrade-orchestrator/ ← Safe, search-driven dependency upgrades (any ecosystem)
 │   ├── SKILL.md
 │   ├── agents/openai.yaml

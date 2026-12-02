@@ -1,0 +1,119 @@
+[
+  {
+    "name": "start",
+    "goto": "/today",
+    "wait": 5000,
+    "expect": [
+      "Good morning"
+    ]
+  },
+  {
+    "name": "open-goals-engine",
+    "click": {
+      "role": "link",
+      "name": "North Star",
+      "exact": true
+    },
+    "wait": 5000,
+    "expectUrl": "/northstar"
+  },
+  {
+    "name": "switch-client",
+    "click": {
+      "role": "tab",
+      "name": "Harbor Hospitality (Live)"
+    },
+    "wait": 2500,
+    "expect": [
+      "Harbor Hospitality Group"
+    ],
+    "hold": 4000
+  },
+  {
+    "name": "focus-goal",
+    "scrollTo": "Primary causal drivers",
+    "click": {
+      "role": "button",
+      "name": "Group Dinner Wine Attach Mastery",
+      "exact": false
+    },
+    "wait": 2500,
+    "hold": 4000
+  },
+  {
+    "name": "escalation",
+    "scroll": "bottom",
+    "wait": 1500,
+    "expect": [
+      "Proactive executive escalation",
+      "Continuous pursuit"
+    ],
+    "hold": 5000
+  },
+  {
+    "name": "enter-room",
+    "scroll": "top",
+    "click": {
+      "role": "link",
+      "name": "Enter Meeting Room"
+    },
+    "wait": 5000,
+    "expectUrl": "/meeting-room"
+  },
+  {
+    "name": "wake-up",
+    "click": {
+      "role": "button",
+      "name": "Wake up",
+      "exact": false
+    },
+    "quick": true,
+    "wait": 3000,
+    "expect": [
+      "Staged for your quick nod"
+    ]
+  },
+  {
+    "name": "close-drawer",
+    "click": {
+      "role": "button",
+      "name": "Close deliverables drawer"
+    },
+    "wait": 1500
+  },
+  {
+    "name": "goal-page",
+    "click": {
+      "role": "link",
+      "name": "Goals",
+      "exact": true
+    },
+    "wait": 5000,
+    "expectUrl": "/goals/"
+  },
+  {
+    "name": "hold",
+    "scroll": "bottom",
+    "click": {
+      "role": "button",
+      "name": "Hold before 15:30",
+      "exact": false
+    },
+    "wait": 2000,
+    "expect": [
+      "Held by you"
+    ]
+  },
+  {
+    "name": "undo",
+    "click": {
+      "role": "button",
+      "name": "Undo hold",
+      "exact": false
+    },
+    "wait": 2000,
+    "expect": [
+      "Hold before 15:30"
+    ]
+  }
+]
