@@ -52,7 +52,7 @@ Create body (REST):
 {
   "url": "https://app.example.com/start",
   "task": "…up to 8000 characters…",
-  "options": { "language": "en-US", "voice": "Simon", "tone": "professional",
+  "options": { "language": "en-US", "voice": "Jessica", "tone": "professional",
                "subtitles": false, "background_music": null, "resolution": "1080p" },
   "check_id": "…", "answers": [{ "question_id": "q1", "choice_id": "b" }],
   "site_login": { "username": "…", "password": "…" },
